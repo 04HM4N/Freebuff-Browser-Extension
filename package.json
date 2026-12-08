@@ -1,0 +1,40 @@
+{
+  "name": "freebuff-browser-bridge",
+  "version": "0.1.0",
+  "description": "Let the Freebuff agent drive Chrome, Firefox and Orion on iOS: a local WebSocket bridge plus a browser extension. No cloud, no accounts, no third-party services.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "freebuff-browser": "bridge/cli.js"
+  },
+  "files": [
+    "bridge",
+    "extension",
+    "scripts",
+    "docs",
+    "README.md",
+    "README.de.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node bridge/server.js",
+    "bridge": "node bridge/server.js --verbose",
+    "cli": "node bridge/cli.js",
+    "icons": "node scripts/make-icons.mjs",
+    "build": "node scripts/make-icons.mjs && node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "freebuff",
+    "browser-extension",
+    "webextension",
+    "chrome-extension",
+    "firefox-addon",
+    "orion",
+    "browser-automation",
+    "agent"
+  ]
+}

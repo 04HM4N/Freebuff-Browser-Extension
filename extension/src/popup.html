@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="dark" />
+    <title>Freebuff Browser Bridge</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body class="popup">
+    <header class="pop-head">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M13.6 2 5 13.4h5.2L9.4 22 19 10.2h-5.5L13.6 2Z" fill="url(#bolt)" />
+          <defs>
+            <linearGradient id="bolt" x1="5" y1="2" x2="19" y2="22" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#8ab4ff" />
+              <stop offset="1" stop-color="#5eead4" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="pop-title">
+        <h1>Freebuff Bridge</h1>
+        <p id="device">…</p>
+      </div>
+      <span id="pill" class="pill">idle</span>
+    </header>
+
+    <p id="message" class="note"></p>
+
+    <dl class="kv">
+      <div><dt>Bridge</dt><dd id="bridge-url">–</dd></div>
+      <div><dt>Since</dt><dd id="since">–</dd></div>
+      <div><dt>Last</dt><dd id="last">–</dd></div>
+    </dl>
+
+    <div class="actions">
+      <button id="toggle" class="btn primary" type="button">Connect</button>
+      <button id="settings" class="btn" type="button">Settings</button>
+    </div>
+
+    <h2 class="section">Recent commands</h2>
+    <ul id="recent" class="recent">
+      <li class="muted">none yet</li>
+    </ul>
+
+    <footer class="foot">
+      <span id="version">v0.1.0</span>
+      <span id="caps">–</span>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+# build output
+dist/
+
+# local bridge token — never commit it
+bridge/.token
+
+# logs and local artifacts
+*.log
+screenshot-*.png
+.DS_Store
+.env
+node_modules/

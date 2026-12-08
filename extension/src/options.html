@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="dark" />
+    <title>Freebuff Browser Bridge — Settings</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body class="options">
+    <div class="wrap">
+      <header class="page-head">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M13.6 2 5 13.4h5.2L9.4 22 19 10.2h-5.5L13.6 2Z" fill="url(#bolt)" />
+            <defs>
+              <linearGradient id="bolt" x1="5" y1="2" x2="19" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#8ab4ff" />
+                <stop offset="1" stop-color="#5eead4" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1>Freebuff Browser Bridge</h1>
+      </header>
+      <p class="page-sub">
+        Connect this browser to the bridge running on your own machine. Nothing is sent to a server:
+        the only connection is the one you configure here.
+      </p>
+
+      <section class="card">
+        <h2>Connection</h2>
+        <p class="hint">
+          Start the bridge with <code>node bridge/server.js</code>. It prints the WebSocket URL and a
+          token — paste both here.
+        </p>
+
+        <div class="field">
+          <label for="bridge-url">Bridge URL</label>
+          <input id="bridge-url" type="text" spellcheck="false" placeholder="ws://127.0.0.1:8765/extension" />
+        </div>
+
+        <div class="field">
+          <label for="token">Token</label>
+          <div class="row">
+            <input id="token" class="grow" type="password" spellcheck="false" placeholder="paste the token from the bridge" />
+            <button id="reveal" class="btn ghost" type="button">Show</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="check">
+            <input id="auto-connect" type="checkbox" />
+            <span>
+              Reconnect automatically
+              <small>Retries with backoff while the bridge is offline.</small>
+            </span>
+          </label>
+        </div>
+
+        <div class="save-row">
+          <button id="save" class="btn primary" type="button">Save &amp; connect</button>
+          <button id="test" class="btn" type="button">Test connection</button>
+          <div class="statusbar grow">
+            <span id="status-dot" class="dot"></span>
+            <span id="status-text">not connected</span>
+          </div>
+        </div>
+
+        <details>
+          <summary>Where do I find the token?</summary>
+          <ol>
+            <li>In a terminal, in the project folder: <code>npm start</code> (or <code>node bridge/server.js</code>).</li>
+            <li>The banner prints <code>Token  …</code> and saves it to <code>bridge/.token</code>.</li>
+            <li>Copy that value into the field above.</li>
+            <li>For a phone, start the bridge with <code>node bridge/server.js --host 0.0.0.0</code> and use the
+              <code>ws://&lt;your-computer-ip&gt;:8765/extension</code> URL it prints.</li>
+          </ol>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>Behaviour</h2>
+        <p class="hint">Controls what the agent is allowed to do in this browser.</p>
+
+        <div class="field">
+          <label class="check">
+            <input id="allow-eval" type="checkbox" />
+            <span>
+              Allow <code>page.eval</code>
+              <small>Runs JavaScript inside pages on request. Off means the agent can only use the DOM commands (snapshot, click, type, …).</small>
+            </span>
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="device">Name of this browser</label>
+          <input id="device" type="text" spellcheck="false" placeholder="Chrome-macOS" />
+          <p class="hint" style="margin: 6px 0 0">
+            Shown in <code>status</code>. Useful when several browsers are connected at once:
+            <code>freebuff-browser tabs --device Chrome-macOS</code>.
+          </p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Command log</h2>
+        <p class="hint">The last commands the bridge sent to this browser stay on this device.</p>
+        <div class="save-row">
+          <button id="clear-log" class="btn" type="button">Clear log</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="options.js"></script>
+  </body>
+</html>
